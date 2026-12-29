@@ -11,6 +11,10 @@ jobs:
     container: devkitpro/devkitarm:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install unzip & check files
+        run: |
+          ls -la
+          which unzip || (apt-get update && apt-get install -y unzip)
       - name: Extract & Compile GBA ROM
         run: |
           mkdir -p build_gba
