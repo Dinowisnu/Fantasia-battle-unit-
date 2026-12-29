@@ -1,0 +1,23 @@
+name: Build GBA ROM
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-gba:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract & Compile GBA ROM
+        run: |
+          mkdir -p build_gba
+          unzip -o FBU_GBA_C_Engine_Complete.zip -d build_gba
+          cd build_gba/gba_project
+          make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FantasiaBattleUnit-GBA
+          path: build_gba/gba_project/fantasia_battle_unit.gba
